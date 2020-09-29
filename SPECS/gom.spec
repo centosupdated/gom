@@ -1,11 +1,11 @@
 Name:           gom
-Version:        0.3.3
+Version:        0.4
 Release:        1%{?dist}
 Summary:        GObject to SQLite object mapper library
 
 License:        LGPLv2+
 URL:            https://wiki.gnome.org/Projects/Gom
-Source0:        https://download.gnome.org/sources/gom/0.3/gom-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/gom/0.4/gom-%{version}.tar.xz
 
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  gtk-doc
@@ -33,6 +33,8 @@ developing applications that use %{name}.
 # Disable Python bindings
 rm bindings/meson.build
 touch bindings/meson.build
+# Downgrade req meson version
+sed -i 's,0.48,0.45,' meson.build
 
 %build
 LANG=en_US.utf8 %meson -Denable-gtk-doc=true
@@ -58,6 +60,11 @@ LANG=en_US.utf8 %meson_install
 %doc %{_datadir}/gtk-doc/
 
 %changelog
+* Tue Apr 21 2020 Bastien Nocera <bnocera@redhat.com> - 0.4-1
++ gom-0.4-1
+- Update to 0.4
+Related: rhbz#1804172
+
 * Tue Jun 05 2018 Bastien Nocera <bnocera@redhat.com> - 0.3.3-1
 + gom-0.3.3-1
 - Update to 0.3.3
